@@ -1,0 +1,29 @@
+From 7edcc42ce7e31a0329bc2bd030beeb89e2f0720b Mon Sep 17 00:00:00 2001
+From: Codex <codex@example.com>
+Date: Tue, 24 Feb 2026 08:12:00 +0000
+Subject: [PATCH] arm64: dts: digi: ccmp25-dvk: make rv3028 rtc0
+
+Make the external RV3028 RTC the primary RTC alias so kernel
+RTC_HCTOSYS/RTC_SYSTOHC configured for rtc0 use the battery-backed clock.
+
+Signed-off-by: Codex <codex@example.com>
+---
+ arch/arm64/boot/dts/digi/ccmp25-dvk.dts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/digi/ccmp25-dvk.dts b/arch/arm64/boot/dts/digi/ccmp25-dvk.dts
+index 3a719c21310f..2f953f8f7ca4 100644
+--- a/arch/arm64/boot/dts/digi/ccmp25-dvk.dts
++++ b/arch/arm64/boot/dts/digi/ccmp25-dvk.dts
+@@ -33,6 +33,8 @@
+ 	aliases {
+ 		ethernet0 = &eth1;
+ 		ethernet1 = &eth2;
++		rtc0 = &ext_rtc; /* External RV3028 */
++		rtc1 = &rtc; /* Internal STM32 RTC */
+ 		serial2 = &uart5; /* Console M33 / XBEE */
+ 		serial3 = &usart6; /* Connector J11 */
+ 		serial4 = &uart7; /* MikroBus UART */
+-- 
+2.34.1
+
